@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<suite name ="NopCommerce Automation Testing">
+
+    <parameter name="url" value="https://localhost:59579/"/>
+
+    <test name = "Run of FIREFOX">
+        <parameter name = "browser" value="firefox">
+            <classes>
+                <class name="user.LoginWithDataProvider"/>
+            </classes>
+        </parameter>
+    </test>
+</suite>
