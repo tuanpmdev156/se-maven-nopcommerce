@@ -2,10 +2,12 @@ package common;
 
 import common.data.User_Data;
 import common.helper.StepLogger;
+import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.safari.SafariDriver;
 import org.testng.Assert;
 import pageObjects.HomePO;
@@ -13,7 +15,10 @@ import pageObjects.LoginPO;
 import pageObjects.PageGenerator;
 
 import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.time.Duration;
+import java.util.HashMap;
 
 public abstract class BaseTest extends StepLogger {
 
@@ -35,6 +40,24 @@ public abstract class BaseTest extends StepLogger {
             default:
                 throw new RuntimeException("Browser name is not valid");
         }
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT));
+        driver.get(url);
+        driver.manage().window().maximize();
+        return driver;
+    }
+
+    protected WebDriver getBrowserDriver(String browserName, String url, String osName, String osVersion,String browserVersion) throws MalformedURLException {
+        MutableCapabilities capabilities = new MutableCapabilities();
+        HashMap<String, Object> bstackOptions = new HashMap<String, Object>();
+        capabilities.setCapability("browserName", browserName);
+        bstackOptions.put("os", osName);
+        bstackOptions.put("osVersion", osVersion);
+        bstackOptions.put("browserVersion", browserVersion);
+        bstackOptions.put("userName", GlobalConstants.BROWSER_STACK_USER_NAME);
+        bstackOptions.put("accessKey", GlobalConstants.BROWSER_STACK_ACCESS_KEY);
+        //bstackOptions.put("browserstackLocal", "true");
+        capabilities.setCapability("bstack:options", bstackOptions);
+        driver = new RemoteWebDriver(new URL(GlobalConstants.BROWSER_STACK_URL),capabilities);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT));
         driver.get(url);
         driver.manage().window().maximize();

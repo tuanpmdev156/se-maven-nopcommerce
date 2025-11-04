@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<suite name ="Browser Stack Test" parallel="tests" thread-count="2">
+
+    <test name = "Run of FIREFOX">
+        <parameter name = "browser" value="Firefox"/>
+        <parameter name="url" value="https://www.bstackdemo.com"/>
+        <parameter name = "osName" value="Windows"/>
+        <parameter name = "osVersion" value="10"/>
+        <parameter name = "browserVersion" value="latest"/>
+        <classes>
+            <class name="cloud_testing.TestBrowserStack"/>
+        </classes>
+    </test>
+
+    <test name = "Run of CHROME">
+        <parameter name = "browser" value="Chrome">
+        <parameter name="url" value="https://www.bstackdemo.com"/>
+        <parameter name = "osName" value="Windows"/>
+        <parameter name = "osVersion" value="11"/>
+        <parameter name = "browserVersion" value="latest"/>
+        </parameter>
+        <classes>
+            <class name="cloud_testing.TestBrowserStack"/>
+        </classes>
+    </test>
+
+    <test name = "Run of SAFARI">
+        <parameter name = "browser" value="Safari"/>
+        <parameter name="url" value="https://www.bstackdemo.com"/>
+        <parameter name = "osName" value="OS X"/>
+        <parameter name = "osVersion" value="Ventura"/>
+        <parameter name = "browserVersion" value="16.5"/>
+        <classes>
+            <class name="cloud_testing.TestBrowserStack"/>
+        </classes>
+    </test>
+</suite>
